@@ -9,10 +9,11 @@
 | 目录 | 时间 | 内容 |
 |------|------|------|
 | `pre-course/ai-collaboration/` | 2026-03 起 | AI 协作工具链学习（Claude Code 多 AI 协作、Git 工作流、编码规范） |
-| `pre-course/prompt-engineering/` | 2026-05-22 | Prompt 工程培训 |
+| `pre-course/prompt-engineering/` | 2026-05-22 | Prompt 工程培训（两期课件；`phase2` 现有版与 `...-2026-05-25-v1.md` 旧版并存） |
 | `pre-course/ai-coding-practice/` | 2026-05-26 | AI 编程实战指南 |
 | `pre-course/training-roadmap/` | 2026-06-17 | 企业级 Agent 开发培训路线图 |
 | `docs/` | 2026-07 起 | 课程学习笔记与资料索引（week1-6、踩坑记录） |
+| `docs/train/` | 2026-07 起 | 对外培训讲义（企业 Agent 开发入门 20260722、项目负责人优化 45 分钟总纲） |
 | `harness/` | 2026-07 起 | 课程讲义截图 |
 | `scripts/` | 2026-07 起 | 每周练习代码（week1-4 逐日实现） |
 | `rules/` | 2026-07 起 | 多 Agent 协作与工程规范 |
@@ -36,3 +37,4 @@
 
 - 提交历史完整保留自 2026-03-24 初始记录；早期培训按内容日期整理。
 - 学习落地的最佳示例：**排程排产试生产项目已开源为 [flex-fab-agent](https://github.com/sjs1919/flex-fab-agent)**（CP-SAT 优化排产 + 自然语言操作 + 生产模拟 + 审批全流程）。
+- **2026-11-10 从 `job-portfolio/docs/ai-training/` 合并**：其中 6 份与 `pre-course/` 已有文件哈希完全一致（同一份，已去重不再保留副本）；`prompting提示词工程-train-phase2.md` 两版并存（现行 838 行版 + `...-2026-05-25-v1.md` 526 行旧版，两版各有独有内容，旧版留档不删）；`项目负责人优化-培训稿.md` 为新增，落在 `docs/train/`。
