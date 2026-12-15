@@ -1,6 +1,7 @@
 # 规则总索引
 
 > **规则优先级（冲突裁决顺序）**：项目 CLAUDE.md 附加红线 > `stack-*/` > `common/`。
+> **先看核心红线摘要**：`common/core-redlines.md`（always-load；只读本表前先过一遍）。
 
 ## 触发场景 → 加载文件
 
@@ -57,6 +58,8 @@
 
 1. 新建 `stack-<x>/` 目录
 2. 按 stack-go 九文件骨架逐条填写：arch / error / logging / db / cache / api / testing / ops / build
+
+> **文件数按栈特性裁剪**——九文件骨架供参考；前端栈（如 Vue3）可合并为单文件 `frontend-core.md`（组件/类型/质量/硬约束/测试 五段），Python 可按需 6 文件；裁多少以覆盖该栈常见风险为准（Go 9 / Java 10 / Python 6 / Vue3 1 均为有意裁剪）
 3. 在上表追加对应触发行
 
 **`common/` 永不因换栈修改** —— 通用层与语言无关，新技术栈只做追加，不动已有文件。

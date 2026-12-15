@@ -12,6 +12,8 @@ status: draft          # draft 草稿 | reviewed 已复核待确认 | locked 已
 | 状态 | `draft`（draft 草稿 / reviewed 已复核 / locked 已定稿） |
 | 下游 | 实现计划写入 `04-plans/` |
 
+> 规格分档（`rules/common/spec-gate.md` §一之二）：轻规格（仅文案/样式/只读，无数据与接口变化）可只写 §1+§5；重规格（接口/表/状态/资金/权限/跨服务/迁移任一）须走全部定稿门禁。
+
 ## §1 背景与目标
 
 <为什么做；目标 G1、G2…逐条可回溯>

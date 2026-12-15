@@ -16,6 +16,8 @@
 
 ## 二、两查（8 条 grep 命令电池，对 diff 执行）
 
+> **可执行版**：`sh scripts/security-scan.sh`（扫 staged diff，G1 门禁直接用）；`sh scripts/security-scan.sh --all` 全仓基线扫描；退出码非 0 = 命中。下列 8 条为等价手写版备查。
+
 ```bash
 # ① 私钥 / 64 位 hex（含 0x 前缀）
 git diff --staged | grep -nE '\b(0x)?[0-9a-fA-F]{64}\b'

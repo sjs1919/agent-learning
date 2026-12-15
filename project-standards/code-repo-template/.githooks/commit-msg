@@ -9,6 +9,7 @@ if ! printf '%s' "$first_line" | grep -Eq '^(feat|fix|docs|refactor|test|chore|s
 fi
 
 # 2) 未测试门禁：feat/fix 提交改了源码但没改任何测试文件 → 拦截
+#    例外：commit body 含 trailer 行 `No-Test-Reason: <理由>`（CR 走读核对理由是否成立）
 #    docs/refactor/style/chore/test/perf 不强制新测试（refactor 依赖旧测试全 PASS，
 #    见 rules/common/testing.md §质量门禁）。commit-msg 阶段 index 仍持有本次提交内容，
 #    故用 git diff --cached。⚠ 源码/测试文件匹配模式按项目技术栈改配下方 src/tst 两个 grep。
@@ -16,18 +17,19 @@ type=$(printf '%s' "$first_line" | sed -E 's/^([a-z]+).*/\1/')
 case "$type" in
   feat|fix)
     staged=$(git diff --cached --name-only 2>/dev/null)
-    src=$(printf '%s
-' "$staged" | grep -E 'src/.*\.(go|java|py)$|^web/.*\.(ts|tsx|js|jsx|vue)$')
-    tst=$(printf '%s
-' "$staged" | grep -E 'src/test/|(Test|Tests)\.java$|_test\.go$|test_.*\.py$|\.test\.(ts|tsx|js|jsx)$|\.spec\.(ts|tsx|js|jsx)$|^web/(tests?|__tests__)/')
+    src=$(printf '%s\n' "$staged" | grep -E 'src/.*\.(go|java|py)$|^web/.*\.(ts|tsx|js|jsx|vue)$')
+    tst=$(printf '%s\n' "$staged" | grep -E 'src/test/|(Test|Tests)\.java$|_test\.go$|test_.*\.py$|\.test\.(ts|tsx|js|jsx)$|\.spec\.(ts|tsx|js|jsx)$|^web/(tests?|__tests__)/')
     if [ -n "$src" ] && [ -z "$tst" ]; then
-      echo "未测试不允许通过：本次 $type 提交改了源码但没有测试变更" >&2
-      echo "  源码文件：" >&2
-      printf '%s
-' "$src" | sed 's/^/    /' >&2
-      echo "  规则：rules/common/testing.md §质量门禁 —— feat/fix 必须带测试（bug 修复先写复现测试）" >&2
-      echo "  确属无需新测试的变更（行为不变重构等），改用准确 type（refactor/style/docs/chore）后重试" >&2
-      exit 1
+      if grep -qE '^No-Test-Reason:[[:space:]]*[^[:space:]]' "$1"; then
+        echo "[未测试门禁] 检测到 No-Test-Reason trailer，放行 —— CR 走读将核对理由是否成立" >&2
+      else
+        echo "未测试不允许通过：本次 $type 提交改了源码但没有测试变更" >&2
+        echo "  源码文件：" >&2
+        printf '%s\n' "$src" | sed 's/^/    /' >&2
+        echo "  规则：rules/common/testing.md §质量门禁 —— feat/fix 必须带测试（bug 修复先写复现测试）" >&2
+        echo "  出口：① 补测试；② 改用准确 type（refactor/style/docs/chore）；③ 确属无需新测试（如 UI 文案/配置）在 commit body 写一行：No-Test-Reason: <理由>（CR 走读核对）" >&2
+        exit 1
+      fi
     fi
     ;;
 esac

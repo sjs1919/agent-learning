@@ -4,12 +4,9 @@
 
 {{PROJECT_DESC}}。文档仓：{{DOCS_REPO}}（spec / plan / todo 全部写入文档仓）。
 
-## Top 红线
+## 核心红线（always-load）
 
-- 🚫 禁止自动 git：commit / push / pull 必须用户发起
-- 🚫 禁止自主部署：编译测试通过后必须经用户批准（门禁4）
-- 🚫 未测试禁止部署：{{TEST_CMD}} 全过 + 构建成功才可提请部署
-- 🚫 敏感信息不入库：密码/密钥只留占位符，真实值在文档仓 credentials.local.md
+@rules/common/core-redlines.md
 
 ## 编码红线（Karpathy 原则）
 
@@ -24,4 +21,4 @@
 
 ## 规则总索引
 
-全部规则见 `rules/rules-index.md`（按触发场景加载）。本文件不承载规则条款。
+全部规则见 `rules/rules-index.md`（按触发场景加载）。本文件不承载规则条款（核心红线摘要经 `@` 引用自上）。

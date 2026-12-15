@@ -1,5 +1,19 @@
 # {{PROJECT_NAME}} — Agent 指引（薄引用）
 
-规则单一事实源：`rules/` 目录。总索引：@rules/rules-index.md
+规则单一事实源：`rules/` 目录。核心红线：@rules/common/core-redlines.md
+总索引：@rules/rules-index.md
 
 本文件不承载任何规则条款；新增/修改规则一律改 `rules/`（Trae CLI 会自动加载上行 `@` 引用的文件）。
+
+## 项目地图（20 行内 · 启用项目时填写，删掉本提示）
+
+- **定位**：{{PROJECT_DESC}}（本仓 = <端 / 服务>，团队仓库总览见文档仓 `00-team/README.md`）
+- **技术栈**：<语言 + 框架 + 版本，如 Vue3 + Vite + TS / uni-app / Spring Boot>
+- **命令**：启动 `<dev 命令>` · 构建 `{{BUILD_CMD}}` · 测试 `{{TEST_CMD}}` · 静态检查 `{{LINT_CMD}}`
+- **目录地图**：
+  - `src/`：<业务代码，按层/模块说明>
+  - `tests/`：<测试放哪>
+  - `docs/`：<只放同仓文档；spec/plan 写文档仓 `{{DOCS_REPO}}`>
+- **禁碰目录**：生成物 `dist/` `node_modules/`、历史迁移脚本、`.env*`、`credentials.local.md`（敏感信息只留占位符）
+- **文档入口**：`{{DOCS_REPO}}`（规格 `02-specs/`、计划 `04-plans/`、接口契约 `03-design/api-spec.md`）
+- **常见坑**：① <填写本项目踩过的最痛 3 条，例：WSL 下构建、端口占用、时区>
