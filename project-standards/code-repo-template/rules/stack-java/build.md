@@ -18,3 +18,11 @@
 
 - 本地：先起 Nacos（8848）与 `anvil`（8545），再 `cd backend && mvn -pl <服务> spring-boot:run`
 - 端口约定：网关 8080、account-service 8081、deposit-scanner 8082、withdrawal-service 8083
+
+## 静态扫描（G1 强制 · 门禁3 前置三检第一检）
+
+- **Checkstyle 最小规则集**（`checkstyle.xml` 在 backend 根，severity=error）：FileTabCharacter（禁 Tab）/ LineLength 140 / AvoidStarImport / UnusedImports / EmptyCatchBlock / TypeName / MethodName / MagicNumber（ignore -1,0,1,2，注解豁免，联动 `arch.md` §常量与魔法值）/ RegexpSinglelineJava 禁 `System.out.print|printStackTrace`（message 直接写替代方案「统一用 SLF4J + 规则文件路径」）
+- **pom 接线（一次声明全模块生效）**：`maven-checkstyle-plugin` 绑定 **validate 阶段**（任何 compile/test 自动触发）+ `failOnViolation=true` + `includeTestSourceDirectory=false`（测试源码不扫）+ `configLocation=${session.executionRootDirectory}/checkstyle.xml`（任意模块目录跑都定位到根规则集）
+- **策略三原则**：新增违例 = FAIL；**接入时先清零存量**（一次性清理提交，不与新功能混）；SpotBugs 只进门禁2 可选、SonarQube 不进提交门禁仅发布前跑
+- 定位认知：**AI 生成代码的典型问题不是逻辑错而是风格漂移**——静态扫描是风格漂移的机器防线
+- Go 侧对应：`golangci-lint` 同策略（最小集 + 新增即 FAIL + 存量先清零）

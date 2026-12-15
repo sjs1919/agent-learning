@@ -38,6 +38,14 @@
 | 运维 / 健康检查 / 优雅关闭 | → `stack-java/ops.md` |
 | 构建 / Maven / 版本约束 / 启动 | → `stack-java/build.md` |
 | 前端组件 / 页面 / 状态管理 | → `stack-vue3/frontend-core.md` |
+| AI 角色分工 / 越界禁令 / 角色交接 | → `common/ai-roles.md` |
+| 多模型分档 / 复审协议 / 成本治理 | → `common/model-dispatch.md` |
+| 会话交接 / 上下文存档 / 会话级授权清单 | → `common/session-management.md` |
+| 规格定稿 / 假设核对 / 迁移编号登记 | → `common/spec-gate.md` |
+| PR 创建 / 分支追逐 / 保护分支红线 | → `common/pr-delivery.md` |
+| 敏感信息扫描 / 安全四查 | → `common/security-check.md` |
+| Java 可观测 / 探针 / 审计 / 指标告警 | → `stack-java/observability.md` |
+| 上线验收报告 / 反向边界用例 / 防假绿 | → `common/testing.md` |
 | Python 分层 / 工具注册 / 数据源抽象 | → `stack-python/arch.md` |
 | Python 异常处理 / 工具返回值 | → `stack-python/error.md` |
 | Python 观测 / 审计 / span | → `stack-python/logging.md` |

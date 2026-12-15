@@ -10,7 +10,7 @@
 <project>-docs/
 ├── README.md                 # 本文件
 ├── credentials.local.md      # 凭据映射（gitignore — 禁止提交）
-├── 00-taskregister/          # 待办登记 — 索引 + 单日待办（对话中出现的待办必须登记）
+├── 00-taskregister/          # 待办登记 — 索引 + 单日待办（对话中出现的待办必须登记）+ handoff.md 会话交接（追加写：完成/产出/下一段/未决，见 rules/common/session-management.md）
 ├── 01-requirements/          # 需求 — 原始需求与分析文档
 ├── 02-specs/                 # 规格 — 功能规格说明书（验收标准所在，门禁②锚点）
 ├── 03-design/                # 设计 — API 契约、错误码、算法文档

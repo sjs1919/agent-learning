@@ -44,3 +44,10 @@ MSYS_NO_PATHCONV=1 wsl -e bash -c 'export PATH=/usr/local/go/bin:/usr/bin:/usr/l
 
 - 提交前 `{{TEST_CMD}}` 必须通过，禁止提交失败测试
 - 运行测试后必须**阅读输出**确认 PASS 数量，不能只看「没有红色」
+
+## 防假绿三件套（2026-11 实践回填）
+
+1. **DSN 必填**：集成测试依赖真实 MySQL 时，DSN 用环境变量注入；**未设 DSN 自动 `t.Skip` = 假绿**——严格模式（CI 设 `STRICT=1` 类开关）缺 DSN 直接 FAIL，防「全绿零验证」
+2. **随机顺序**：`go test -shuffle=on` 防测试间全局状态污染（顺序依赖的测试在 CI 随机序下必翻车）
+3. **基线快照校验**：迁移脚本多时禁「空库顺序回放全部脚本」做验证（实测 79 脚本 28 失败的教训）——改用基线 `schema.sql`（mysqldump 导出，随迁移同步刷新）空库导入后对比 `CREATE TABLE` 数量；业务库增量只复跑未应用的迁移并保证幂等
+4. 禁引入与生产存储行为不一致的嵌入式替身（如生产 MySQL 用 SQLite 测）——grep 门禁防再引入

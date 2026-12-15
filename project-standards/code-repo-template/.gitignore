@@ -1,3 +1,10 @@
+# 敏感配置（私钥/密钥/凭据，切勿提交）
+.env
+credentials.local.md
+*.pem
+*.key
+*keystore*
+
 # 环境与本地文件
 .env*
 *.local.*
@@ -14,3 +21,8 @@ node_modules/
 
 # 测试覆盖率
 coverage*
+
+# AI 工具本地缓存（保留权限白名单与 hooks 供提交）
+.claude/*
+!.claude/settings.json
+!.claude/hooks/

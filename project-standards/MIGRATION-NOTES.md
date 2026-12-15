@@ -109,3 +109,45 @@ alwaysApply: true
 ```
 
 **⚠️ frontmatter 必须写 `alwaysApply: true`**——Trae 规则文件无 frontmatter 时按「手动调用模式」处理，裸 Markdown 不会自动加载（哑弹）。
+
+## 六、第二批来源映射（v1.5 · 20261215 三仓深挖）
+
+> 261215 对 token-docs / token-hub / web3-wallet 三仓再挖掘（三代理逐文件），v1.4 之后各项目新长出的实践回填。锚点文档：web3-wallet `docs/04-plans/2026-11-15-六维度审查规范增强-plan.md`（修正 1–12）、token-docs `00-taskregister/20261115-review-gates-standards-sync.md`（R1~R14，两仓互证）。
+
+| 来源 | 模板文件 | 动作 |
+|----|---------|------|
+| token-docs `07-process/CLI-Agent工作流-落地方案-20261114.md`（v1.2） | → `rules/common/model-dispatch.md`（新） | 五段分工模型分档、cheap/careful 手动摩擦闸门、复审协议三要素+判据表+prompt 要素、指令红线（禁"先不用写测试"）、成本三翻倍因素；去项目专属路径与模型 ID |
+| workspace CLAUDE.md 子代理分派规则 + web3-wallet workflow 模型档位 | → 并入 `model-dispatch.md` | 分派映射随套餐切换、机械任务下沉、复审换档判据 |
+| 新写（2026-12-15 苏总拍板的 AI 六角色分工体系：产品管规格/开发管代码+修bug/CR只走读/测试只测试/部署只部署/**AI-巡查管全角色行为巡查-矫正-记录**，跨界登记退回禁止顺手修；含自动流转与必停清单） | → `rules/common/ai-roles.md`（新） | 角色职责矩阵+输入契约+通用越界条款+角色切换机制+与门禁体系对照；与 9 角色评估表分层并存（9 角色管门禁评审，AI 角色管执行分工） |
+| workspace CLAUDE.md 上下文 80% + token-hub AI_CONTEXT.md + web3-wallet handoff | → `rules/common/session-management.md`（新） | 80% 存档-恢复、handoff.md 四行追加写契约、会话级授权清单（token-docs 00-taskregister/20260625 实践） |
+| token-docs `14-project-standards/spec-standard.md` | → `rules/common/spec-gate.md`（新） | 定稿门禁 10 类假设核对表+回写规则+检查清单、status: locked 契约、迁移编号全局登记防撞号、活规范命名规则 |
+| token-docs `14-project-standards/git-pr-standard.md` | → `rules/common/pr-delivery.md`（新） | 保护分支红线、PR 用户创建三件套、例外登记含授权原话、已合并分支冻结（a72e7a0 事故溯源） |
+| token-docs spec-standard §六 | → 并入 `pr-delivery.md` | 多规格分支追逐（stacked）+逐一 PR+合并后验收 |
+| token-docs `14-project-standards/acceptance-standard.md` | → 并入 `rules/common/testing.md` | 上线前真实测试报告硬门禁、L1~L4、数据断言三段证据、豁免书面登记格式 |
+| web3-wallet `rules/common/testing.md` §反向边界用例 | → 并入 `rules/common/testing.md` | 三类反向用例（异常输入/并发/重复调用）+ C3 |
+| token-hub `DEVELOPMENT.md` AG-13 + `scripts/test-gate.sh`/`mig-check.sh` | → 并入 `rules/common/testing.md` §防假绿 + `rules/stack-go/testing.md` | DSN 必填禁 skip 假绿、-shuffle=on、基线快照校验、嵌入式替身 grep 门禁 |
+| web3-wallet `rules/common/secrets-check.md` | → `rules/common/security-check.md`（新） | 8 条 grep 电池、豁免机制（AI 不得自行判定）、安全四查（SQL 注入/越权/输入校验+C4）、云凭据前缀去厂商特化保留通用示例 |
+| web3-wallet `rules/common/workflow.md`（11-15 批） | → 并入 `rules/common/workflow.md` | 前置三检 G1/G2/G3、自述清单《执行流程与异常路径清单》、人工确认点 C1–C6 集中表（AI 不得代答） |
+| web3-wallet `rules/common/deployment.md` §灰度 | → 并入 `rules/common/deployment.md` | 回滚开关 feature flag 优先于镜像回滚、1%→10%→100% 阶梯、C5、判据 |
+| web3-wallet `rules/common/api-contract.md` §常量分端 | → 并入 `rules/common/api-contract.md` | 模糊地带业务常量后端定义前端调用、禁平行复制 |
+| web3-wallet `rules/stack-java/arch.md` §常量与魔法值 | → 并入 `rules/stack-java/arch.md` | DDD 按域常量化、跨域禁倒挂、会变值进配置、Checkstyle MagicNumber 联动 |
+| web3-wallet `backend/checkstyle.xml` + 父 pom 接线 + `rules/stack-java/build.md` §静态扫描 | → 并入 `rules/stack-java/build.md` | 最小规则集清单、validate 绑定、`${session.executionRootDirectory}` 写法、新增即 FAIL/存量先清零/测试源码不扫三原则 |
+| web3-wallet `rules/stack-java/observability.md`（第 10 文件） | → `rules/stack-java/observability.md`（新） | 9 类执行点探针清单、三能力、Probe 实现约定、审计独立 logger、指标与告警（先有探针再有指标）；包名占位符化 |
+| web3-wallet `.githooks/commit-msg`（2026-11-14 未测试门禁） | → 重写 `code-repo-template/.githooks/commit-msg` | 新增第 2 段未测试门禁（feat/fix 源码 diff 非空+测试 diff 空→拦，白名单即 commit type）；匹配模式改通用多栈并注明按项目改配 |
+| web3-wallet `.gitignore` 敏感块 + `.claude` 三行式 | → `code-repo-template/.gitignore` | 敏感配置块前置；`.claude/* + !settings.json + !hooks/` |
+| token-hub `.claude/settings.json`(MCP 白名单) + `settings.local.json`(227 条积累, 含明文凭证反例) + `docs/p.txt` 反面案例 | → README 启用清单第 10 条 | 双层模式（入库层白名单/local 层按用积累）+「清理历史明文凭据」启用检查项 |
+| token-hub `.superpowers/sdd/` 产物目录约定 | → 备忘（不单独立文件）：SDD 产物 task-N-brief/report/review-diff/progress 落盘模式随技能使用 | 后续需要时并入 skill-integration.md |
+| token-docs `00-taskregister/20260619-spec-unfulfilled-registry.md` | → 并入 `rules/common/docs-flow.md` | 规格未履行登记（规格→P0-P3 反向盘点） |
+| token-docs `00-taskregister/20260624-codereview-p0-rules.md` | → 并入 `rules/common/docs-flow.md` | 规范债务登记（审视→P0→追踪→验收闭合） |
+| token-hub README docs 索引过时/双分支命名两版教训 | → 并入 `rules/common/docs-flow.md` | 文档一致性自检条款 |
+| web3-wallet `rules/common/pitfalls.md` 回填通道 | → 并入 `rules/common/pitfalls.md` | 通用反哺回填模板包并记 README 变更记录 |
+| token-hub 专家角色 `/1~/8`、项目主题色等行业域约束 | **不收**（MIGRATION-NOTES §四既定原则：项目自定义不进模板正文） | 维持现状 |
+
+### 明确核对过「已覆盖、未重复收」的
+
+三仓与模板同源的部分（四门禁/两挡/对话六条款/TDD 三层/部署金线/API 契约/服务器审批/双仓 13 目录/分支命名 spec 联动式/WSL 命令合并版 B6/Go/Vue3 栈规则/凭据 credentials.local.md 机制/AGENTS 薄引用/ deny+hook 双层布防）——MIGRATION-NOTES 第一批已映射，本轮不再重复收录。
+
+### 遗留裁决点（收进来的内容中标注）
+
+- stack-java 占位模块 README 与父 pom modules 列表不一致、mybatis-plus 版本未上收 dependencyManagement——web3-wallet 项目内待修，不影响模板
+- `.understand-anything/` 可提交（skill-integration 建议）vs `.gitignore` 忽略（web3-wallet 现状）——两仓矛盾，模板暂不表态，启用时项目自决

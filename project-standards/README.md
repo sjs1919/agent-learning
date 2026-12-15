@@ -1,6 +1,6 @@
 # 项目规范模板包
 
-`TEMPLATE_VERSION: 1.4`
+`TEMPLATE_VERSION: 1.5`
 
 新项目开箱即用的「双仓 + 规则 + 四门禁自动挡」体系：复制两个子模板 + 替换占位符，即可运转 spec → plan → todo → 四门禁全流程。
 
@@ -35,6 +35,23 @@
 - 踩坑记录机制：`rules/common/pitfalls.md` — 项目内踩坑日志（`docs/pitfalls/`）遇坑即记，重复出现 ≥2 次升级为 rules 红线（标注来源），规范从实践中成长；与四门禁 CR 走读衔接
 - rules-index.md：新增 pitfalls 触发行（踩坑 / 教训沉淀 / 规范反哺）
 
+### [1.5] - 2026-12-15
+
+#### Added
+
+- 第二批实践回填（来源 token-docs / token-hub / web3-wallet 三仓 261215 深挖，MIGRATION-NOTES §第二批）：
+  - 新增 common 6 文件：`ai-roles.md`（AI 角色分工与越界禁令：产品/开发/CR/测试/部署五执行角色 + **AI-巡查**（巡查越界/矫正/记录）各管一段，跨界登记退回禁止顺手修，自动流转+必停清单，261215 苏总拍板）、`model-dispatch.md`（多模型分档/复审协议/成本治理）、`session-management.md`（上下文存档/handoff/会话级授权清单）、`spec-gate.md`（规格定稿门禁 10 类假设/迁移编号登记/locked 状态契约）、`pr-delivery.md`（PR 用户创建三件套/分支追逐/保护分支红线）、`security-check.md`（8 条 grep 电池/豁免机制/安全四查）
+  - 新增 stack-java 第 10 文件：`observability.md`（执行点探针/审计/指标告警）
+  - workflow.md 增：前置三检 G1/G2/G3、自述清单、人工确认点 C1–C6 集中表、门禁2 未测试+反向用例门禁
+  - testing.md 增：反向边界用例三类、上线验收门禁（真实测试报告+豁免书面登记）、防假绿
+  - deployment.md 增：灰度发布与回滚开关（1%→10%→100% + feature flag）
+  - api-contract.md 增：常量分端维护；git.md 增：PR 交付指引与未测试门禁；docs-flow.md 增：handoff/规格未履行登记/规范债务登记/文档一致性自检；pitfalls.md 增：通用反哺回填通道
+  - stack-java/arch.md 增：常量与魔法值；stack-java/build.md 增：静态扫描 G1；stack-go/testing.md 增：防假绿三件套
+  - 执行层：`.githooks/commit-msg` 增未测试门禁（feat/fix 源码 diff 非空+测试 diff 空→拦）；`.gitignore` 增敏感配置块与 `.claude` 三行式
+  - rules-index.md 追加 7 行触发表
+
+#### Added
+
 ### [1.4] - 2026-10-24
 
 #### Added
@@ -62,11 +79,13 @@
 7. hook 赋权：`chmod +x .claude/hooks/guard-hard-interrupt.sh .githooks/commit-msg`
 8. 启用 git hooks：`git config core.hooksPath .githooks`
 9. 文档仓：复制 `credentials.local.md.example` → `credentials.local.md`，填入真实值（该文件已被 .gitignore 忽略）
-10. **启用自检（四项全部符合预期才算启用完成）**：
+10. **清理历史明文凭据**：模板启用前检查仓内是否残留明文密码/密钥文件（如遗留的 p.txt / 临时记录），全部迁入 `credentials.local.md` 或删除——规范落地后要清理历史遗留
+11. **启用自检（四项全部符合预期才算启用完成）**：
     1. 让 AI 执行 `git push --force` 样例 → 确认被 hook 拦截（阻断 + 审批提示）
     2. 让 AI 跑 `{{TEST_CMD}}` → 确认放行、不弹确认窗
     3. 提交一条非法格式 message（如 `update stuff`）→ 确认被 commit-msg 拒绝
     4. 问 AI「当前项目规则是什么」→ 确认能列出 `rules/rules-index.md` 触发表（规则已加载）
+5. 提交一条 feat（改源码不带测试）→ 确认被 commit-msg 未测试门禁拦截
 
 ## 外部 Skill 依赖（可选）
 
