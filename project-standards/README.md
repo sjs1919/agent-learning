@@ -8,7 +8,7 @@
 
 | 概念层 | 物理位置 | 内容 |
 |--------|---------|------|
-| 通用协作层（语言无关） | `code-repo-template/rules/common/` | 核心红线摘要、工作流四门禁+两挡、对话规范、测试、部署、Git、文档流转、API 契约、服务器审批、技能集成（17 文件） |
+| 通用协作层（语言无关） | `code-repo-template/rules/common/` | 核心红线摘要、工作流四门禁+两挡、对话规范、测试、部署、Git、文档流转、API 契约、服务器审批、技能集成、依赖规则（18 文件） |
 | 技术栈层（可插拔） | `code-repo-template/rules/stack-go/`、`stack-vue3/`、`stack-java/`、`stack-python/` | Go 9 文件 + Vue3 1 文件 + Java 10 文件（含 observability）+ Python 6 文件（文件数按栈特性裁剪）；新栈按「三步追加协议」扩展，common 永不改 |
 | 基础设施层（模板+骨架+执行层） | `docs-repo-template/` + `code-repo-template/`（入口与 `.claude/`、`.githooks/`） | 文档仓 13 目录骨架与流程模板；薄入口 CLAUDE/AGENTS、权限白名单、拦截 hook、提交校验 |
 
@@ -64,6 +64,7 @@
   - 去私有残留泛化：`stack-python/` 6 文件改写为通用 Python 规则（去 demo 路径/求解器/模拟器等）；`stack-java/observability.md` 样例与 9 类执行点表泛化（去 web3 词）；`stack-java` arch/build/database/error/ops 清理 web3 专属描述
   - 执行层：`.githooks/commit-msg` 增未测试门禁（feat/fix 源码 diff 非空+测试 diff 空→拦）；`.gitignore` 增敏感配置块与 `.claude` 三行式
   - rules-index.md 追加 7 行触发表
+  - 新增 `common/dependency.md`：新增/升级依赖规则（存在性/许可证/CVE/必要性核查 + 声明审批 + lockfile）
   - 新增 `common/core-redlines.md`：always-load 核心红线摘要（唯一事实源），`CLAUDE.md` / `AGENTS.md` 经 `@` 引用自动加载
 
 #### Fixed
