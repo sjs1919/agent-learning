@@ -1,6 +1,6 @@
 # MIGRATION-NOTES — 迁移说明与来源映射
 
-> 记录模板包从 workspace / token-docs / token-hub 三级规则体系提炼时的定稿决策、每个文件的来源与脱敏动作。规格：`../02-specs/project-standards-template-spec-20260718.md`（v9）。
+> 记录模板包从 workspace / token-docs / token-hub 三级规则体系提炼时的定稿决策、每个文件的来源与脱敏动作。源规格：源仓 `agent-learning` 的 `02-specs/project-standards-template-spec-20260718.md`（v9，本归档目录不含该文件）；本包归档快照见 `APPLY-NOTE.md`。
 
 ## 一、冲突定稿四项（以规格 §2 为准）
 
@@ -41,7 +41,7 @@
 | 新写 | → `05-tasklist/todo.md` | 单一结构总索引 |
 | 新写 | → `05-tasklist/_TEMPLATE-todo.md` | 纯状态索引（T 编号+状态+plan 锚点，禁止复制验收细节） |
 | 新写 | → `08-test/_TEMPLATE-smoke-test.sh` | 健康检查 + 核心链路占位 + 非零退出码 |
-| 新写 | → `10-deployment/_TEMPLATE-deploy-checklist.md` | 三段交接：编码自检 → 人工终测（门禁④）→ 部署审批（门禁4） |
+| 新写 | → `10-deployment/_TEMPLATE-deploy-checklist.md` | 三段交接：编码自检 → 人工终测（最终人工测试）→ 部署审批（门禁4） |
 
 ### code-repo-template（23）
 

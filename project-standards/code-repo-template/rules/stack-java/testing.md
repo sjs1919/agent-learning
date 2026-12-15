@@ -9,7 +9,7 @@
 ## 集成测试
 
 - `@SpringBootTest` + 内存库（H2）或本地 MySQL
-- 链上交互用 mock 或本地 `anvil`，不依赖真实链
+- 外部依赖（第三方服务/链/网关）用 mock 或本地桩，不依赖真实外部环境
 - 测试命令：`mvn test`（WSL 下）
 
 ## 覆盖

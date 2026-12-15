@@ -46,12 +46,12 @@
 | 敏感信息扫描 / 安全四查 | → `common/security-check.md` |
 | Java 可观测 / 探针 / 审计 / 指标告警 | → `stack-java/observability.md` |
 | 上线验收报告 / 反向边界用例 / 防假绿 | → `common/testing.md` |
-| Python 分层 / 工具注册 / 数据源抽象 | → `stack-python/arch.md` |
-| Python 异常处理 / 工具返回值 | → `stack-python/error.md` |
-| Python 观测 / 审计 / span | → `stack-python/logging.md` |
-| MySQL / 迁移 / 种子数据 / tenant_id / WSL 数据库（Python） | → `stack-python/database.md` |
-| Python 测试执行 / pytest / mock LLM / eval | → `stack-python/testing.md` |
-| Python 版本 / Docker / WSL 构建 | → `stack-python/ops-build.md` |
+| Python 分层 / 配置与依赖注入 / 静态检查 | → `stack-python/arch.md` |
+| Python 异常处理 / 错误码 | → `stack-python/error.md` |
+| Python 日志 / 观测 / 审计 | → `stack-python/logging.md` |
+| MySQL / 迁移 / 事务 / 数据权限（Python） | → `stack-python/database.md` |
+| Python 测试执行 / pytest / mock | → `stack-python/testing.md` |
+| Python 版本 / Docker 构建 | → `stack-python/ops-build.md` |
 
 ## 新栈追加协议（三步）
 

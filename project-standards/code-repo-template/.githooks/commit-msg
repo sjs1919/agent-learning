@@ -1,7 +1,7 @@
 #!/bin/sh
 # 1) 校验 commit message：<type>(<scope>): <subject>（scope 可省）
 first_line=$(head -1 "$1")
-if ! printf '%s' "$first_line" | grep -Eq '^(feat|fix|docs|refactor|test|chore|style|perf)(\([^)]+\))?: .+'; then
+if ! printf '%s' "$first_line" | grep -Eq '^(feat|fix|docs|refactor|test|chore|style|perf)(\([^)]+\))?:[[:space:]]*.+'; then
   echo "commit message 格式错误：$first_line" >&2
   echo "  要求：<type>(<scope>): <subject>，type ∈ feat|fix|docs|refactor|test|chore|style|perf" >&2
   echo "  示例：feat(auth): 新增邮箱激活" >&2
@@ -12,7 +12,7 @@ fi
 #    docs/refactor/style/chore/test/perf 不强制新测试（refactor 依赖旧测试全 PASS，
 #    见 rules/common/testing.md §质量门禁）。commit-msg 阶段 index 仍持有本次提交内容，
 #    故用 git diff --cached。⚠ 源码/测试文件匹配模式按项目技术栈改配下方 src/tst 两个 grep。
-type=$(printf '%s' "$first_line" | sed -E 's/^([a-z]+).*//')
+type=$(printf '%s' "$first_line" | sed -E 's/^([a-z]+).*/\1/')
 case "$type" in
   feat|fix)
     staged=$(git diff --cached --name-only 2>/dev/null)

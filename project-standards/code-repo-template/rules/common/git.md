@@ -15,9 +15,9 @@
 
 ## 提交规范
 
-### 核心原则：代码与文档同包提交
+### 核心原则：代码与文档同一次变更同步提交（双仓）
 
-每一份功能代码必须和它的 spec 规格 + plan 计划放在同一个 commit 中，commit body 引用文档路径——git log 才能追溯需求来源。
+每一份功能代码必须和它的 spec 规格 + plan 计划在**同一次变更**中提交：代码仓提交代码，文档仓同步提交/更新 spec + plan，commit body 引用文档路径——git log 才能追溯需求来源。跨仓无法同一 commit，以「两边同批提交 + 相互引用」为准。
 
 ### 提交信息格式
 
@@ -29,7 +29,7 @@
 ```
 
 - **type** ∈ `feat|fix|docs|refactor|test|chore|style|perf`（与 `.githooks/commit-msg` 校验一致）
-- **scope**：模块标识；**subject**：中文简述
+- **scope**：模块标识；**subject**：中文简述；`<type>(<scope>):` 后的空格可省略，由 commit-msg 统一校验
 - 纯杂项无 spec 的用 `chore`
 
 ### 提交分组

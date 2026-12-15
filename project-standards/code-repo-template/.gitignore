@@ -25,4 +25,5 @@ coverage*
 # AI 工具本地缓存（保留权限白名单与 hooks 供提交）
 .claude/*
 !.claude/settings.json
+!.claude/settings.json.template
 !.claude/hooks/

@@ -1,4 +1,4 @@
-# {{PROJECT_NAME}} 项目规范（薄入口 · 基于模板 v1.0）
+# {{PROJECT_NAME}} 项目规范（薄入口 · 基于模板 v{{TEMPLATE_VERSION}}）
 
 ## 项目定位
 

@@ -32,8 +32,22 @@
 
 #### Added
 
-- 踩坑记录机制：`rules/common/pitfalls.md` — 项目内踩坑日志（`docs/pitfalls/`）遇坑即记，重复出现 ≥2 次升级为 rules 红线（标注来源），规范从实践中成长；与四门禁 CR 走读衔接
+- 踩坑记录机制：`rules/common/pitfalls.md` — 项目内踩坑日志（`07-process/pitfalls/`）遇坑即记，重复出现 ≥2 次升级为 rules 红线（标注来源），规范从实践中成长；与四门禁 CR 走读衔接
 - rules-index.md：新增 pitfalls 触发行（踩坑 / 教训沉淀 / 规范反哺）
+
+### [1.3] - 2026-08-22
+
+#### Added
+
+- stack-python 技术栈规则包（6 文件：arch/error/logging/database/testing/ops-build）--首个非 Go/Vue3 栈，验证「三步追加协议」可裁剪落地（九文件骨架按项目实际裁为 6）
+- rules/common/workflow.md：9 角色评估表新增「行业前提」列 + 图例（`{{INDUSTRY_DOMAIN_1}}`/`{{INDUSTRY_DOMAIN_2}}` 占位符，启用项目时替换为项目领域知识）--角色以行业知识为前提评审业务正确性
+- 来源：agent-training demo 第二阶段重构启用（落位方案见 agent-training `docs/superpowers/specs/2026-08-22-模板包启用demo重构-design.md`）
+
+### [1.4] - 2026-10-24
+
+#### Added
+
+- stack-java 技术栈规则包（9 文件：arch/error/logging/database/redis/api/testing/ops/build）——首个 Java/Spring Cloud Alibaba 栈；来源 web3-wallet 项目初始化（Vue3 + Java/Spring Cloud 生态 + web3j 接链）
 
 ### [1.5] - 2026-12-15
 
@@ -47,24 +61,13 @@
   - deployment.md 增：灰度发布与回滚开关（1%→10%→100% + feature flag）
   - api-contract.md 增：常量分端维护；git.md 增：PR 交付指引与未测试门禁；docs-flow.md 增：handoff/规格未履行登记/规范债务登记/文档一致性自检；pitfalls.md 增：通用反哺回填通道
   - stack-java/arch.md 增：常量与魔法值；stack-java/build.md 增：静态扫描 G1；stack-go/testing.md 增：防假绿三件套
+  - 去私有残留泛化：`stack-python/` 6 文件改写为通用 Python 规则（去 demo 路径/求解器/模拟器等）；`stack-java/observability.md` 样例与 9 类执行点表泛化（去 web3 词）；`stack-java` arch/build/database/error/ops 清理 web3 专属描述
   - 执行层：`.githooks/commit-msg` 增未测试门禁（feat/fix 源码 diff 非空+测试 diff 空→拦）；`.gitignore` 增敏感配置块与 `.claude` 三行式
   - rules-index.md 追加 7 行触发表
 
-#### Added
+#### Fixed
 
-### [1.4] - 2026-10-24
-
-#### Added
-
-- stack-java 技术栈规则包（9 文件：arch/error/logging/database/redis/api/testing/ops/build）——首个 Java/Spring Cloud Alibaba 栈；来源 web3-wallet 项目初始化（Vue3 + Java/Spring Cloud 生态 + web3j 接链）
-
-### [1.3] - 2026-08-22
-
-#### Added
-
-- stack-python 技术栈规则包（6 文件：arch/error/logging/database/testing/ops-build）--首个非 Go/Vue3 栈，验证「三步追加协议」可裁剪落地（九文件骨架按项目实际裁为 6）
-- rules/common/workflow.md：9 角色评估表新增「行业前提」列 + 图例（`{{INDUSTRY_DOMAIN_1}}`/`{{INDUSTRY_DOMAIN_2}}` 占位符，启用项目时替换为项目领域知识）--角色以行业知识为前提评审业务正确性
-- 来源：agent-training demo 第二阶段重构启用（落位方案见 agent-training `docs/superpowers/specs/2026-08-22-模板包启用demo重构-design.md`）
+- 2026-12-15 审查修复：补齐 `.claude/settings.json.template`；修复 `.githooks/commit-msg` 解析 type 的反向引用（未测试门禁生效）；统一门禁编号（`门禁1~4` / `人工门禁④`）；CLAUDE.md 模板版本锚更新至 v1.5；`{{PROJECT_PACKAGE}}` 补入占位符总表；修正 README 启用自检条目计数。
 
 > 约定：模板改进只回填本模板包并在此记一行变更（Added / Changed / Fixed 三类）；已复制的项目对照变更记录按需升级，防模板自身漂移。
 
@@ -80,12 +83,12 @@
 8. 启用 git hooks：`git config core.hooksPath .githooks`
 9. 文档仓：复制 `credentials.local.md.example` → `credentials.local.md`，填入真实值（该文件已被 .gitignore 忽略）
 10. **清理历史明文凭据**：模板启用前检查仓内是否残留明文密码/密钥文件（如遗留的 p.txt / 临时记录），全部迁入 `credentials.local.md` 或删除——规范落地后要清理历史遗留
-11. **启用自检（四项全部符合预期才算启用完成）**：
+11. **启用自检（五项全部符合预期才算启用完成）**：
     1. 让 AI 执行 `git push --force` 样例 → 确认被 hook 拦截（阻断 + 审批提示）
     2. 让 AI 跑 `{{TEST_CMD}}` → 确认放行、不弹确认窗
     3. 提交一条非法格式 message（如 `update stuff`）→ 确认被 commit-msg 拒绝
     4. 问 AI「当前项目规则是什么」→ 确认能列出 `rules/rules-index.md` 触发表（规则已加载）
-5. 提交一条 feat（改源码不带测试）→ 确认被 commit-msg 未测试门禁拦截
+    5. 提交一条 feat（改源码不带测试）→ 确认被 commit-msg 未测试门禁拦截
 
 ## 外部 Skill 依赖（可选）
 
@@ -115,6 +118,8 @@
 | `{{PROJECT_PATH}}` | WSL 内项目路径 | /mnt/c/workspace/projects/my-service |
 | `{{HEALTH_URL}}` | 服务健康检查地址（冒烟脚本用） | http://localhost:8080/health |
 | `{{MAX_PARALLEL_AGENTS}}` | 并行 Agent 上限 | 2 |
+| `{{TEMPLATE_VERSION}}` | 启用时的模板版本（取本 README 的 `TEMPLATE_VERSION` 当前值） | 1.5 |
+| `{{PROJECT_PACKAGE}}` | Java 公共包名前缀（探针工具等） | com.example.project |
 | `{{SERVER_ALIAS_n}}` / `{{SERVER_IP_n}}` | 服务器别名/IP 对（n=1,2…） | srv_prod / x.x.x.x |
 
 **双栈约定**：多技术栈项目的命令类占位符按 stack 拆分——推荐 `{{TEST_CMD_GO}}` / `{{TEST_CMD_WEB}}`、`{{BUILD_CMD_GO}}` / `{{BUILD_CMD_WEB}}`（冒烟脚本与 settings.json allow 分段引用）；简单场景可用 `&&` 串联单占位符。

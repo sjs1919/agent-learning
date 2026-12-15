@@ -12,4 +12,4 @@
 
 ## 配置与密钥
 
-- 配置中心 Nacos；敏感配置（私钥/助记词/密码）用环境变量或 `credentials.local.md`（gitignored），**不入配置中心明文**
+- 配置中心 Nacos；敏感配置（密码/令牌/密钥）用环境变量或 `credentials.local.md`（gitignored），**不入配置中心明文**

@@ -17,5 +17,5 @@
 
 ## 错误信息语言
 
-- 错误 message 统一中文，专有名词保留英文（如 mysql、redis、web3j、private key、nonce）
+- 错误 message 统一中文，专有名词保留英文（如 MySQL、Redis、JWT、trace id）
 - 格式：`操作描述: 具体原因`

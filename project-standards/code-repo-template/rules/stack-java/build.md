@@ -4,7 +4,6 @@
 
 - **Java 17 固定**（Spring Boot 3.x 最低要求，生产服务器不支持更高版本则禁止升级）
 - Spring Boot 3.2.x + Spring Cloud Alibaba 2023.0.x（与 Spring Cloud 2023.0.x 版本对齐）+ Nacos 2.3.x
-- web3j 4.9.x
 - 数据库连接池：HikariCP（Spring Boot 3 自带，无需额外引入）
 - 分库分表（扩展期引入）：Apache ShardingSphere-JDBC 5.4.x（第一版不引入，按需启用）
 
@@ -16,8 +15,8 @@
 
 ## 启动
 
-- 本地：先起 Nacos（8848）与 `anvil`（8545），再 `cd backend && mvn -pl <服务> spring-boot:run`
-- 端口约定：网关 8080、account-service 8081、deposit-scanner 8082、withdrawal-service 8083
+- 本地：先起所依赖的中间件（如 Nacos、数据库、缓存等），再 `cd backend && mvn -pl <服务> spring-boot:run`
+- 端口约定：网关 8080、各业务服务 8081 起依次约定
 
 ## 静态扫描（G1 强制 · 门禁3 前置三检第一检）
 
