@@ -58,7 +58,7 @@ api-spec.md 头部必须含版本号 `vYYYY.MM.DD`；每次修改文档同步更
 
 ## 错误码一致性
 
-前后端错误码与文档仓 `03-design/api-spec.md` 对齐；前端统一判断 `code === 200` 为成功；**新增错误码 → 同步登记 api-spec.md §4**。
+前后端错误码以文档仓 `../huawen-docs/10-api/error-codes.md` 为准（**唯一源在后端 `ErrorCode` 枚举类**，先改枚举 → 再更新错误码表）；前端统一判断 `code === 200` 为成功，其他按错误码表处理。
 
 ## 禁止事项
 
@@ -75,3 +75,10 @@ api-spec.md 头部必须含版本号 `vYYYY.MM.DD`；每次修改文档同步更
   - 形态：随接口返回（响应自带枚举值 + 含义）或字典接口；同时在 api-spec.md 字段表**枚举值列全**（核对清单第 8 条）
   - 前端只保留展示层映射（颜色 / 图标 / 文案），**禁止平行复制一份语义常量**——两端口径漂移 = 静默 bug
 - 新增 / 修改共用常量按 **breaking 流程**走：先改 api-spec.md → 前端确认 → 再改代码
+
+## OpenAPI 单一源（多前端项目）
+
+- **契约唯一事实源 = 文档仓 OpenAPI 文件**（本项目：`../huawen-docs/10-api/openapi.yaml`）；Markdown api-spec 退为说明文档
+- 后端行为以 OpenAPI 为准（可接 springdoc-openapi 导出后与 `openapi.yaml` 对照，**不一致时改后端**）
+- 前端**禁止手抄接口类型**：由 `openapi.yaml` 生成 TS 类型（`npx openapi-typescript ../huawen-docs/10-api/openapi.yaml -o src/types/api.d.ts`），生成产物随代码提交、禁止手改；mock 基于生成类型
+- 变更流程：先改 `openapi.yaml`（`info.version` 同步 `vYYYY.MM.DD`）→ 微调通知前端 / **breaking 需前端确认** → 改代码 → 文档与代码同一次变更提交
