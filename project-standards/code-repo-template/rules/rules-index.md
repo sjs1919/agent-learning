@@ -46,6 +46,7 @@
 | PR 创建 / 分支追逐 / 保护分支红线 | → `common/pr-delivery.md` |
 | 敏感信息扫描 / 安全四查 | → `common/security-check.md` |
 | 新增依赖 / 升级依赖 / 许可证与 CVE | → `common/dependency.md` |
+| 校园/未成年人合规 / 隐私 / AI 口径 | → `common/compliance.md` |
 | Java 可观测 / 探针 / 审计 / 指标告警 | → `stack-java/observability.md` |
 | 上线验收报告 / 反向边界用例 / 防假绿 | → `common/testing.md` |
 | Python 分层 / 配置与依赖注入 / 静态检查 | → `stack-python/arch.md` |
